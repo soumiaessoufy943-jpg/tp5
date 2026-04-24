@@ -1,0 +1,86 @@
+//ex1
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Exercice 1</title>
+</head>
+<body>
+
+  <script>
+    let a = Number(prompt("Entrez le premier nombre :"));
+    let b = Number(prompt("Entrez le deuxième nombre :"));
+
+    console.log("Somme : " + (a + b));
+    console.log("Différence : " + (a - b));
+    console.log("Produit : " + (a * b));
+    console.log("Quotient : " + (a / b));
+  </script>
+
+</body>
+</html>
+
+
+
+//ex2
+<!DOCTYPE html>
+<html>
+    <body>
+        <script>
+            let secret = Math.floor(Math.random()*10)+1;
+            let tentatives = 0;
+            let Trouvé = false;
+
+            while (!Trouvé){
+                let proposition = Number (prompt("devinez le nombre (1-10):"));
+                tentatives++;
+                if(proposition===secret){
+                    Trouvé = true ;
+                    alert("bravo ! Trouvé  en" + tentatives +"tentatives !");
+                }else if (proposition < secret ){
+                    alert("le nombre est plus grand !");
+                }else{
+                    alert("le noumbre est plus petit !")
+                }
+            }
+        </script>
+    </body>
+</html>
+
+
+//ex3
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>quiz interactif</title>
+    </head>
+    <body>
+        <h1>quiz interactif</h1>
+        <buton onclick="lancerQuiz()">demarrer le quiz </buton>
+        <script>
+            const QUESTIONS =[
+                 ["Quelle est le capitale de la france ?","Paris"],
+                 ["Combien font 5*6?","30"],
+                 ["Quelle est la couleur du ciel ?","bleu"],
+                 ["Combien de jours dans une semaine ?","7"],
+                 ["Quelle est la capitale du maroc ?","Rabat"],
+            ];
+            function lancerQuiz(){
+                let score = 0;
+                
+                for (let i=0;i<QUESTIONS.length;i++){
+                    let question =QUESTIONS[i][0];
+                    let bonneReponse =QUESTIONS[i][1];
+                    let reponse = prompt (question);
+                    if (reponse === bonneReponse){
+                        alert("reponse juste !");
+                        score++;
+                    }else{
+                     alert("reponse fausse.")   ;
+                    }
+
+                }
+                alert("vous avez repondu correctement a "+score+"question sur"+ QUESTIONS.length);
+            }
+        </script>
+    </body>
+</html>
